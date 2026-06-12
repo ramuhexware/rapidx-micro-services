@@ -1,0 +1,97 @@
+version: "3.8"
+
+services:
+
+  auth-db:
+    image: postgres:15
+    container_name: auth-db
+    restart: always
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - auth_db_data:/var/lib/postgresql/data
+      - ./sql/auth_db_init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # test_db:
+  #   image: postgres:15
+  #   container_name: auth-db
+  #   restart: always
+  #   environment:
+  #     POSTGRES_DB: test_db
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #   ports:
+  #     - "5433:5432"
+  #   volumes:
+  #     - auth_db_data:/var/lib/postgresql/data
+  #     - ./sql/auth_db_init.sql:/docker-entrypoint-initdb.d/init.sql
+      
+  app-db:
+    image: postgres:15
+    container_name: app-db
+    restart: always
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - app_db_data:/var/lib/postgresql/data
+      - ./sql/app_db_init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: auth-service
+    restart: always
+    environment:
+      DB_URL: jdbc:postgresql://auth-db:5433/auth_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: 12345678901234567890123456789012
+    depends_on:
+      - auth-db
+    ports:
+      - "8081:8081"
+
+  customer-service:
+    build:
+      context: ./customer-service
+      dockerfile: Dockerfile
+    container_name: customer-service
+    restart: always
+    environment:
+      DB_URL: jdbc:postgresql://app-db:5434/app_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: 12345678901234567890123456789012
+    depends_on:
+      - app-db
+    ports:
+      - "8082:8082"
+
+  order-service:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    container_name: order-service
+    restart: always
+    environment:
+      DB_URL: jdbc:postgresql://app-db:5434/app_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: 12345678901234567890123456789012
+    depends_on:
+       - app-db
+    ports:
+      - "8083:8083"
+
+volumes:
+  auth_db_data:
+  app_db_data:

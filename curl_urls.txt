@@ -1,0 +1,39 @@
+curl -X POST [http://localhost:8081/api/auth/register%20\](http://localhost:8081/api/auth/register%20\)
+  -H "Content-Type: application/json" \
+  -d '{"username":"alice","password":"Secret123","roleName":"USER"}'
+  
+curl -X POST [http://localhost:8081/api/auth/login%20\](http://localhost:8081/api/auth/login%20\)
+  -H "Content-Type: application/json" \
+  -d '{"username":"alice","password":"Secret123"}'
+  
+curl -X POST [http://localhost:8082/api/customers%20\](http://localhost:8082/api/customers%20\)
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <token>" \
+  -d '{"fullName":"Alice Smith","email":"alice@example.com","status":"ACTIVE"}'
+
+curl -X POST [http://localhost:8083/api/orders%20\](http://localhost:8083/api/orders%20\)
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <token>" \
+  -d '{"customerId":1,"productName":"Laptop","quantity":1,"price":999.99}'
+  
+  
+  
+  
+curl -X POST http://localhost:8081/api/auth/register -H "Content-Type:application/json"
+-d '{"username":"alice","password":"Secret123","roleName":"USER"}'
+  
+curl -X POST http://localhost:8081/api/auth/login
+  -H "Content-Type: application/json" \
+  -d '{"username":"alice","password":"Secret123"}'
+  
+curl -X POST [http://localhost:8082/api/customers%20\](http://localhost:8082/api/customers%20\)
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <token>" \
+  -d '{"fullName":"Alice Smith","email":"alice@example.com","status":"ACTIVE"}'
+
+curl -X POST [http://localhost:8083/api/orders%20\](http://localhost:8083/api/orders%20\)
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <token>" \
+  -d '{"customerId":1,"productName":"Laptop","quantity":1,"price":999.99}'
+  
+  curl -X POST [http://localhost:8081/api/auth/register%20-H%20"Content-Type:%20application/json"%20-d%20"{\"username\":\"ramu\",\"email\":\"ramu@example.com\",\"password\":\"P@ssw0rd\"}"](http://localhost:8081/api/auth/register%20-H%20"Content-Type:%20application/json"%20-d%20"{\"username\":\"ramu\",\"email\":\"ramu@example.com\",\"password\":\"P@ssw0rd\"}")
